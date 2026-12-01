@@ -56,7 +56,10 @@ def voice_attendance_dialog(selected_subject_id):
                 results.append({
                     "Name": student['name'],
                     "ID": student['student_id'],
-                    "Source": score if is_present else "-",
+                    # Keep this column a consistent type for Streamlit/Arrow.
+                    # Mixing numeric similarity scores with "-" causes
+                    # ArrowTypeError when the results table is rendered.
+                    "Source": f"{float(score):.3f}" if is_present else "-",
                     "Status": "✅ Present" if is_present else "❌ Absent"
                 })
 
